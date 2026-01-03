@@ -221,4 +221,13 @@ static inline int genlmsg_parse(const struct nlmsghdr *nlh,
 }
 #endif /* LINUX_VERSION_IS_LESS(5,2,0) */
 
+/*
+ * Kernel 5.15+ removed the gfp_t flags parameter from genlmsg_multicast_allns
+ * The function now always uses GFP_ATOMIC internally.
+ */
+#if LINUX_VERSION_IS_GEQ(5,15,0) && !defined(genlmsg_multicast_allns)
+#define genlmsg_multicast_allns(family, skb, portid, group, flags) \
+	genlmsg_multicast_allns(family, skb, portid, group)
+#endif
+
 #endif /* __BACKPORT_NET_GENETLINK_H */
